@@ -1,0 +1,14 @@
+# datasets
+*.csv
+*.zip
+data/
+
+# models
+bert_spam_model/
+
+# python
+__pycache__/
+*.pyc
+
+# notebooks checkpoints
+.ipynb_checkpoints/
