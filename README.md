@@ -2,7 +2,7 @@
 
 This project investigates how **Domain Shift** (Covariate and Concept Shift) affects the performance of NLP models when moving from a source domain (SMS) to target domains (Enron Corporate Email and Phishing).
 
-## 📊 Experimental Setup
+## Experimental Setup
 The models were trained on the **SMS Spam Collection** and evaluated against:
 * **Enron Dataset:** Corporate email communication.
 * **Phishing Dataset:** Malicious emails with deceptive intent.
@@ -13,7 +13,7 @@ The models were trained on the **SMS Spam Collection** and evaluated against:
 * **Exp C:** Phishing Dataset (Domain & Concept Shift)
 * **Exp D:** SMS 60/40 Split (Sanity Check)
 
-## 📁 Notebook Overview
+## Notebook Overview
 
 ### 1. Drift Diagnostics (`Drift_Check.ipynb`)
 Provides statistical proof of data degradation:
@@ -38,13 +38,17 @@ Fine-tuning `bert-base-uncased` to track performance "Drift" (Original Metric - 
 A specialized experiment using **Frozen BERT embeddings** with a trainable classifier head.
 * **Purpose:** This isolates spam-specific adaptation. It tests if the pre-trained knowledge of BERT is enough to overcome drift without deep weight updates.
 
-## 📈 Key Findings
+## Key Findings
 1. **Covariate Shift** is present in both target domains due to changes in message length and vocabulary.
 2. **Concept Shift** is dominant in Phishing data; the model retains high confidence while making incorrect predictions because the "nature" of the spam has changed.
 3. **SMS-trained models** are highly unreliable for Phishing detection without domain-specific re-training.
 
 ---
-## 🛠️ Usage
-Install dependencies:
-```bash
+
+## Usage
 pip install pandas numpy scikit-learn transformers torch seaborn matplotlib
+
+Run `Drift_Check.ipynb` first for the drift diagnostics, then the model notebooks
+(`RB.ipynb`, `TF_IDF.ipynb`, `BERT.ipynb`, `BERT_metal.ipynb`) in any order.
+
+
