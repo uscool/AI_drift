@@ -46,7 +46,7 @@ A specialized experiment using **Frozen BERT embeddings** with a trainable class
 ---
 
 ## Usage
-pip install pandas numpy scikit-learn transformers torch seaborn matplotlib
+pip install -r requirements.txt
 
 Run `Drift_Check.ipynb` first for the drift diagnostics, then the model notebooks
 (`RB.ipynb`, `TF_IDF.ipynb`, `BERT.ipynb`, `BERT_metal.ipynb`) in any order.
